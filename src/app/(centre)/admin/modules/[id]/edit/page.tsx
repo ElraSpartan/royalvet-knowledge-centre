@@ -50,7 +50,7 @@ async function EditScreen({ params }: { params: Promise<{ id: string }> }) {
   return (
     <div className="mx-auto max-w-3xl">
       <div className="flex items-center justify-between gap-3">
-        <Link href="/admin" className="text-sm font-semibold text-royal underline">
+        <Link href="/admin" className="text-sm font-semibold text-navy underline">
           {messages.adminTitle}
         </Link>
         <DeleteModuleButton id={mod.id} label={messages.delete} confirm={messages.deleteConfirm} />

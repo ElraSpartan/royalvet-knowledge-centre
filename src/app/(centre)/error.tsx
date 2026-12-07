@@ -15,7 +15,7 @@ export default function CentreError({ reset }: { error: Error & { digest?: strin
         >
           Try again / Réessayer
         </button>
-        <Link href="/modules" className="inline-flex min-h-11 items-center justify-center rounded-lg px-4 text-sm font-semibold text-royal">
+        <Link href="/modules" className="inline-flex min-h-11 items-center justify-center rounded-lg px-4 text-sm font-semibold text-navy">
           Modules
         </Link>
       </div>

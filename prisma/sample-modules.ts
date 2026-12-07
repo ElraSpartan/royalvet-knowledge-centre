@@ -37,7 +37,7 @@ export const sampleModules: SampleModule[] = [
     sections: [
       {
         heading: "Before the patient is induced",
-        body: "Confirm the veterinarian has examined the patient and chosen the plan. In a Canadian RoyalVet clinic the technician prepares the machine, checks the breathing circuit, and records the baseline heart rate, respiratory rate, and temperature. Say the patient name, procedure, and allergies out loud with the veterinarian before induction. Sample training only: follow the clinic's own anesthesia sheet, not this placeholder.",
+        body: "Confirm the veterinarian has examined the patient and chosen the plan. In a Canadian Royal Vet clinic the technician prepares the machine, checks the breathing circuit, and records the baseline heart rate, respiratory rate, and temperature. Say the patient name, procedure, and allergies out loud with the veterinarian before induction. Sample training only: follow the clinic's own anesthesia sheet, not this placeholder.",
       },
       {
         heading: "What to record during the procedure",
@@ -90,7 +90,7 @@ export const sampleModules: SampleModule[] = [
       },
       {
         heading: "Three points, then the sheet",
-        body: "Say the three things that matter most: how to give medication, what to watch for tonight, and when to call. Then walk the written sheet with a finger on each line. Invite questions. Sample training: RoyalVet will later replace this placeholder with approved bilingual scripts.",
+        body: "Say the three things that matter most: how to give medication, what to watch for tonight, and when to call. Then walk the written sheet with a finger on each line. Invite questions. Sample training: Royal Vet will later replace this placeholder with approved bilingual scripts.",
       },
       {
         heading: "Close the loop in the record",
@@ -135,7 +135,7 @@ export const sampleModules: SampleModule[] = [
     sections: [
       {
         heading: "Chart as you go",
-        body: "Enter the treatment when you perform it. A Canadian RoyalVet day moves quickly between wards, and end-of-day reconstruction creates errors. Use the patient account that matches the cage card. If two pets in one family are hospitalized, stop and confirm the account before you post a charge.",
+        body: "Enter the treatment when you perform it. A Canadian Royal Vet day moves quickly between wards, and end-of-day reconstruction creates errors. Use the patient account that matches the cage card. If two pets in one family are hospitalized, stop and confirm the account before you post a charge.",
       },
       {
         heading: "Notes the next shift can use",
@@ -151,7 +151,7 @@ export const sampleModules: SampleModule[] = [
     slug: "iv-catheter-us",
     title: "IV catheter placement in a United States clinic",
     description:
-      "Sample technique expectations for intravenous catheters in United States RoyalVet hospitals, under a veterinarian's direction.",
+      "Sample technique expectations for intravenous catheters in United States Royal Vet hospitals, under a veterinarian's direction.",
     category: "CLINICAL",
     durationMinutes: 40,
     markets: ["US"],
@@ -160,7 +160,7 @@ export const sampleModules: SampleModule[] = [
     sections: [
       {
         heading: "Set up before you restrain",
-        body: "Clip, prep, and tape should be within reach so the patient is not held longer than needed. Confirm the catheter size with the veterinarian. In a United States RoyalVet clinic, tell the holder what you need before the first attempt. If two attempts fail, pause and ask for help rather than continuing on a struggling patient.",
+        body: "Clip, prep, and tape should be within reach so the patient is not held longer than needed. Confirm the catheter size with the veterinarian. In a United States Royal Vet clinic, tell the holder what you need before the first attempt. If two attempts fail, pause and ask for help rather than continuing on a struggling patient.",
       },
       {
         heading: "Place, flush, and secure",
@@ -184,7 +184,7 @@ export const sampleModules: SampleModule[] = [
     sections: [
       {
         heading: "Use the clinic's scale",
-        body: "RoyalVet hospitals in the United States pick one pain scale and stay with it. Score posture, response to touch, and appetite the way the scale describes, not by a general feeling that the pet 'seems fine.' Record the number and a short reason.",
+        body: "Royal Vet hospitals in the United States pick one pain scale and stay with it. Score posture, response to touch, and appetite the way the scale describes, not by a general feeling that the pet 'seems fine.' Record the number and a short reason.",
       },
       {
         heading: "The veterinarian prescribes",
@@ -257,7 +257,7 @@ export const sampleModules: SampleModule[] = [
     sections: [
       {
         heading: "Open the right visit",
-        body: "Start from today's appointment or the hospitalized patient list, not from a search result you only half read. United States RoyalVet hospitals often have several doctors on one board. Confirm the attending veterinarian on the visit before you add notes.",
+        body: "Start from today's appointment or the hospitalized patient list, not from a search result you only half read. United States Royal Vet hospitals often have several doctors on one board. Confirm the attending veterinarian on the visit before you add notes.",
       },
       {
         heading: "Treatments and inventory",
@@ -281,7 +281,7 @@ export const sampleModules: SampleModule[] = [
     sections: [
       {
         heading: "What you are watching for",
-        body: "You are not diagnosing. You are noticing trouble breathing, collapse, uncontrolled bleeding, a bloated or retching large dog, seizures, or a pet that cannot stand. In a Canadian RoyalVet lobby, call a technician or veterinarian immediately and do not ask the client to take a seat first.",
+        body: "You are not diagnosing. You are noticing trouble breathing, collapse, uncontrolled bleeding, a bloated or retching large dog, seizures, or a pet that cannot stand. In a Canadian Royal Vet lobby, call a technician or veterinarian immediately and do not ask the client to take a seat first.",
       },
       {
         heading: "Keep the client with you",
@@ -402,7 +402,7 @@ export const sampleModules: SampleModule[] = [
     sections: [
       {
         heading: "Do not leave them in the queue",
-        body: "Difficulty breathing, collapse, major bleeding, a distended abdomen with retching, seizures, or toxin exposure the caller just witnessed are reasons to fetch a technician immediately. United States RoyalVet clinics still want a receptionist who can say 'I am getting a nurse now' without diagnosing.",
+        body: "Difficulty breathing, collapse, major bleeding, a distended abdomen with retching, seizures, or toxin exposure the caller just witnessed are reasons to fetch a technician immediately. United States Royal Vet clinics still want a receptionist who can say 'I am getting a nurse now' without diagnosing.",
       },
       {
         heading: "On the phone",
@@ -499,7 +499,7 @@ export const sampleModules: SampleModule[] = [
     sections: [
       {
         heading: "Take the estimate seriously",
-        body: "Review the estimate with the client before treatment when the pet is stable. In United States RoyalVet clinics, circle what was approved and write any cap the client sets. Tell the technician before more items are added.",
+        body: "Review the estimate with the client before treatment when the pet is stable. In United States Royal Vet clinics, circle what was approved and write any cap the client sets. Tell the technician before more items are added.",
       },
       {
         heading: "CareCredit and other options",
@@ -524,7 +524,7 @@ export const sampleModules: SampleModule[] = [
     sections: [
       {
         heading: "Rounds with a purpose",
-        body: "Walk the ward on the schedule the lead technician sets. Look at breathing, posture, cleanliness, and whether water is allowed. In a Canadian RoyalVet hospital, an assistant reports change; they do not decide that a patient is 'fine enough' to skip a treatment.",
+        body: "Walk the ward on the schedule the lead technician sets. Look at breathing, posture, cleanliness, and whether water is allowed. In a Canadian Royal Vet hospital, an assistant reports change; they do not decide that a patient is 'fine enough' to skip a treatment.",
       },
       {
         heading: "Feeding and walking",
@@ -646,7 +646,7 @@ export const sampleModules: SampleModule[] = [
     sections: [
       {
         heading: "A round is a checklist",
-        body: "Walk every occupied kennel, including the quiet ones. Look at breathing, gum color if you have been shown how, cleanliness, and whether the patient is due for a walk. United States RoyalVet hospitals expect you to write the exception, not 'all good' with no name attached.",
+        body: "Walk every occupied kennel, including the quiet ones. Look at breathing, gum color if you have been shown how, cleanliness, and whether the patient is due for a walk. United States Royal Vet hospitals expect you to write the exception, not 'all good' with no name attached.",
       },
       {
         heading: "Food, water, and waste",

@@ -1,18 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Source_Sans_3 } from "next/font/google";
+import { Lexend, Lexend_Deca } from "next/font/google";
 import { HtmlLang } from "@/components/html-lang";
 import "./globals.css";
 
-const sourceSans = Source_Sans_3({
+const lexend = Lexend({
   subsets: ["latin"],
-  variable: "--font-source",
+  variable: "--font-lexend",
   display: "swap",
+  weight: ["300", "400", "500", "600", "700"],
 });
 
-const fraunces = Fraunces({
+const lexendDeca = Lexend_Deca({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-lexend-deca",
   display: "swap",
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 const localeScript =
@@ -20,22 +22,22 @@ const localeScript =
 
 export const metadata: Metadata = {
   title: {
-    default: "RoyalVet Training Knowledge Centre",
-    template: "%s · RoyalVet",
+    default: "Royal Vet Training Knowledge Centre",
+    template: "%s · Royal Vet",
   },
-  description: "Internal training for RoyalVet veterinary teams in Canada and the United States.",
+  description: "Internal training for Royal Vet veterinary teams in Canada and the United States.",
   robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0c2340",
+  themeColor: "#10112b",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sourceSans.variable} ${fraunces.variable} h-full`} suppressHydrationWarning>
+    <html lang="en" className={`${lexend.variable} ${lexendDeca.variable} h-full`} suppressHydrationWarning>
       <body className="flex min-h-full flex-col antialiased">
         <script dangerouslySetInnerHTML={{ __html: localeScript }} />
         <HtmlLang />

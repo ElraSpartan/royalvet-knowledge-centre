@@ -38,7 +38,7 @@ async function RoleScreen() {
 
   return (
     <div>
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-royal">{messages.roleKicker}</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-navy">{messages.roleKicker}</p>
       <h1 className="mt-2 font-serif text-4xl text-navy sm:text-5xl">
         {switching ? messages.roleSwitchTitle : messages.roleTitle}
       </h1>
@@ -56,14 +56,14 @@ async function RoleScreen() {
               value={role.value}
               pressed={selected}
               testId={role.testId}
-              className={cx(card, selected && "ring-2 ring-[#7a5416]")}
+              className={cx(card, selected && "ring-2 ring-navy")}
             >
-              <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#f3e6c8] font-serif text-xl text-navy">
+              <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-cream font-serif text-xl text-navy">
                 {role.mark}
               </span>
               <span className="mt-5 font-serif text-2xl leading-tight text-navy">{copy[role.value].title}</span>
               <span className="mt-3 block flex-1 text-sm leading-6 text-muted">{copy[role.value].body}</span>
-              <span className="mt-6 text-sm font-bold text-royal">{selected ? messages.currentChoice : messages.continue}</span>
+              <span className="mt-6 text-sm font-bold text-navy">{selected ? messages.currentChoice : messages.continue}</span>
             </ChoiceButton>
           );
         })}

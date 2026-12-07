@@ -42,7 +42,7 @@ async function NewModuleScreen() {
   }
   return (
     <div className="mx-auto max-w-3xl">
-      <Link href="/admin" className="text-sm font-semibold text-royal underline">
+      <Link href="/admin" className="text-sm font-semibold text-navy underline">
         {messages.adminTitle}
       </Link>
       <h1 className="mt-3 font-serif text-4xl text-navy">{messages.newModule}</h1>

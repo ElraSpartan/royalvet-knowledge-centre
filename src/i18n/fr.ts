@@ -18,14 +18,14 @@ export const fr: Messages = {
   fullName: "Nom complet",
   passwordHint: "Au moins 8 caractères.",
   heroKicker: "Centre de connaissances interne",
-  heroTitle: "La formation pour chaque clinique RoyalVet.",
+  heroTitle: "La formation pour chaque clinique Royal Vet.",
   heroBody:
     "Techniciens vétérinaires, réceptionnistes et techniciens adjoints partagent une même bibliothèque. Les modules suivent les règles du marché où vous travaillez.",
   heroStat: "Trois rôles. Deux marchés. Une même norme de soins.",
   heroLocations: "Siège de Montréal · Cliniques aux États-Unis",
   demoTitle: "Compte démo",
   demoBody:
-    "Utilisez un compte déjà créé pour essayer le centre tout de suite. Chaque module initial est un contenu exemple, et non une politique officielle de RoyalVet.",
+    "Utilisez un compte déjà créé pour essayer le centre tout de suite. Chaque module initial est un contenu exemple, et non une politique officielle de Royal Vet.",
   demoLearner: "Apprenant",
   demoAdmin: "Administration",
   useAccount: "Utiliser ce compte",
@@ -33,7 +33,7 @@ export const fr: Messages = {
   marketKicker: "Étape 1 de 2",
   marketTitle: "Où travaillez-vous?",
   marketBody:
-    "RoyalVet forme chaque clinique à la même norme de soins, avec des modules écrits pour ce marché. Vous pourrez changer plus tard depuis l'en-tête.",
+    "Royal Vet forme chaque clinique à la même norme de soins, avec des modules écrits pour ce marché. Vous pourrez changer plus tard depuis l'en-tête.",
   marketSwitchTitle: "Changer de marché",
   marketSwitchBody: "Choisissez le marché dans lequel vous voulez vous former. Votre rôle reste le même.",
   canada: "Canada",
@@ -69,7 +69,7 @@ export const fr: Messages = {
   libraryTitle: "Modules de formation",
   libraryBody: "Recherchez ou filtrez les modules de votre marché et de votre rôle, puis ouvrez-en un pour le lire et le marquer comme terminé.",
   librarySampleNote:
-    "Les modules marqués Exemple sont des contenus fictifs pour cette démonstration, et non une politique officielle de RoyalVet ni une formation accréditée.",
+    "Les modules marqués Exemple sont des contenus fictifs pour cette démonstration, et non une politique officielle de Royal Vet ni une formation accréditée.",
   searchLabel: "Rechercher des modules",
   searchPlaceholder: "Rechercher par titre ou par sujet",
   search: "Rechercher",
@@ -89,7 +89,7 @@ export const fr: Messages = {
   },
   sample: "Exemple",
   sampleBanner:
-    "Contenu exemple. Ce module est un substitut pour la démonstration. Ce n'est pas une politique officielle de RoyalVet ni une formation accréditée.",
+    "Contenu exemple. Ce module est un substitut pour la démonstration. Ce n'est pas une politique officielle de Royal Vet ni une formation accréditée.",
   frenchContentNote: "Le texte de ce module exemple est rédigé en anglais.",
   minutes: "{count} min",
   progress: "{done} sur {total} terminés",
@@ -144,7 +144,7 @@ export const fr: Messages = {
   removeSection: "Retirer la section",
   sampleToggle: "Indiquer comme contenu exemple",
   sampleHelp:
-    "Laissez cette case cochée jusqu'à ce que le module soit approuvé comme formation officielle de RoyalVet. Les modules exemples affichent un badge Exemple.",
+    "Laissez cette case cochée jusqu'à ce que le module soit approuvé comme formation officielle de Royal Vet. Les modules exemples affichent un badge Exemple.",
   noAdminModules: "Aucun module pour le moment. Ajoutez le premier.",
   edit: "Modifier",
   assignedTo: "Assigné à",

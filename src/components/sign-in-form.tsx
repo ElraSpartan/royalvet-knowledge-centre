@@ -63,7 +63,7 @@ export function SignInForm({ messages }: { messages: Messages }) {
 
       <aside
         aria-labelledby="demo-account-heading"
-        className="mt-8 rounded-2xl border-2 border-[#c6a15b] bg-[#fbf6ea] p-4"
+        className="mt-8 rounded-2xl border-2 border-gold bg-cream p-4"
         data-testid="demo-account"
       >
         <h2 id="demo-account-heading" className="font-serif text-2xl text-navy">
@@ -94,7 +94,7 @@ export function SignInForm({ messages }: { messages: Messages }) {
 
       <p className="mt-6 text-sm text-muted">
         {messages.needAccount}{" "}
-        <Link href="/sign-up" className="font-semibold text-royal underline decoration-royal/40 underline-offset-2">
+        <Link href="/sign-up" className="font-semibold text-navy underline decoration-gold/40 underline-offset-2">
           {messages.signUp}
         </Link>
       </p>

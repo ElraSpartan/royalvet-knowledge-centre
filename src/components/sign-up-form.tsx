@@ -67,7 +67,7 @@ export function SignUpForm({ messages }: { messages: Messages }) {
       </SubmitButton>
       <p className="text-sm text-muted">
         {messages.haveAccount}{" "}
-        <Link href="/sign-in" className="font-semibold text-royal underline decoration-royal/40 underline-offset-2">
+        <Link href="/sign-in" className="font-semibold text-navy underline decoration-gold/40 underline-offset-2">
           {messages.signIn}
         </Link>
       </p>

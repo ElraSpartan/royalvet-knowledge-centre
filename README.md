@@ -1,8 +1,8 @@
-# RoyalVet Training Knowledge Centre
+# Royal Vet Training Knowledge Centre
 
-Internal training library for RoyalVet, a veterinary company based in Montreal with clinics in the United States. Staff sign in, choose a market (Canada or the United States) and a role, then study only the modules assigned to that track.
+Internal training library for Royal Vet, a veterinary company based in Montreal with clinics in the United States. Staff sign in, choose a market (Canada or the United States) and a role, then study only the modules assigned to that track.
 
-Seeded modules are **sample content**. They are marked `isSample` in the database and show a Sample badge. They are placeholders, not official RoyalVet policy or accredited continuing education.
+Seeded modules are **sample content**. They are marked `isSample` in the database and show a Sample badge. They are placeholders, not official Royal Vet policy or accredited continuing education.
 
 ## Stack
 

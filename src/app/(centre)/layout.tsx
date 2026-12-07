@@ -8,7 +8,7 @@ export default function CentreLayout({ children }: { children: React.ReactNode }
   return (
     <div className="flex min-h-full flex-1 flex-col">
       <header className="sticky top-0 z-30">
-        <div className="h-1 bg-[#c6a15b]" />
+        <div className="h-1 bg-gold" />
         <div className="border-b border-line bg-paper/95 backdrop-blur">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
             <Logo href="/" />
@@ -27,7 +27,7 @@ export default function CentreLayout({ children }: { children: React.ReactNode }
       </main>
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p className="font-semibold text-navy">RoyalVet · Montreal</p>
+          <p className="font-semibold text-navy">Royal Vet · Montreal</p>
           <p>Internal training · Formation interne</p>
         </div>
       </footer>

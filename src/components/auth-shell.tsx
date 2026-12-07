@@ -18,12 +18,12 @@ export function AuthShell({
       <section className="navy-panel flex flex-col justify-between px-6 py-8 text-cream sm:px-10 lg:px-14 lg:py-12">
         <Logo variant="on-navy" product={messages.brandProduct} />
         <div className="mt-10 max-w-lg lg:mt-0">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#f3e6c8]">{messages.heroKicker}</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">{messages.heroKicker}</p>
           <p className="mt-3 font-serif text-4xl leading-tight text-cream sm:text-5xl">{messages.heroTitle}</p>
-          <p className="mt-4 max-w-md text-base leading-7 text-[#d5deea]">{messages.heroBody}</p>
-          <p className="mt-6 border-l-2 border-[#c6a15b] pl-4 text-sm font-semibold text-[#f3e6c8]">{messages.heroStat}</p>
+          <p className="mt-4 max-w-md text-base leading-7 text-cream">{messages.heroBody}</p>
+          <p className="mt-6 border-l-2 border-gold pl-4 text-sm font-semibold text-gold">{messages.heroStat}</p>
         </div>
-        <p className="mt-10 text-sm text-[#d5deea]">{messages.heroLocations}</p>
+        <p className="mt-10 text-sm text-cream">{messages.heroLocations}</p>
       </section>
       <section id="main" className="px-6 py-8 sm:px-10 lg:px-12 lg:py-10">
         <div className="mx-auto flex max-w-md items-center justify-between gap-4">

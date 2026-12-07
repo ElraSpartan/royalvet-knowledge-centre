@@ -34,7 +34,7 @@ async function AdminScreen({
       <div className="max-w-2xl">
         <h1 className="font-serif text-4xl text-navy">{messages.forbiddenTitle}</h1>
         <p className="mt-3 text-base leading-7 text-muted">{messages.forbiddenBody}</p>
-        <Link href="/modules" className="mt-6 inline-flex font-semibold text-royal underline">
+        <Link href="/modules" className="mt-6 inline-flex font-semibold text-navy underline">
           {messages.backToLibrary}
         </Link>
       </div>
@@ -84,7 +84,7 @@ async function AdminScreen({
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <Link href={`/admin/modules/${mod.id}/edit`} className="inline-flex min-h-10 items-center rounded-lg px-3 text-sm font-semibold text-royal">
+                <Link href={`/admin/modules/${mod.id}/edit`} className="inline-flex min-h-10 items-center rounded-lg px-3 text-sm font-semibold text-navy">
                   {messages.edit}
                 </Link>
                 <DeleteModuleButton id={mod.id} label={messages.delete} confirm={messages.deleteConfirm} />

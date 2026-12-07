@@ -20,7 +20,7 @@ export function HeaderControls({ user, messages }: { user: SessionUser; messages
         ) : null}
         <LocaleForm messages={messages} locale={user.locale} />
         {user.isAdmin ? (
-          <Link href="/admin" className="px-2 text-sm font-semibold text-royal underline decoration-royal/30 underline-offset-2">
+          <Link href="/admin" className="px-2 text-sm font-semibold text-navy underline decoration-gold/30 underline-offset-2">
             {messages.admin}
           </Link>
         ) : null}
@@ -47,7 +47,7 @@ export function HeaderControls({ user, messages }: { user: SessionUser; messages
         <div className="mt-3 flex items-center justify-between">
           <LocaleForm messages={messages} locale={user.locale} />
           {user.isAdmin ? (
-            <Link href="/admin" className="text-sm font-semibold text-royal">
+            <Link href="/admin" className="text-sm font-semibold text-navy">
               {messages.admin}
             </Link>
           ) : null}

@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --navy: #0c2340;
-  --royal: #1e4d8c;
-  --gold: #c6a15b;
-  --gold-ink: #7a5416;
-  --gold-soft: #f3e6c8;
-  --cream: #f6f3ec;
-  --paper: #fffcf7;
-  --ink: #142033;
-  --muted: #4a5966;
-  --line: #e4ddd0;
+  /* Exact colors from royalvet.com (Divi customizer + midtown page). */
+  --navy: #10112b;
+  --royal: #bd9342;
+  --gold: #bd9342;
+  --gold-ink: #10112b;
+  --cream: #f7f5ef;
+  --paper: #ffffff;
+  --ink: #10112b;
+  --muted: #595959;
+  --line: #d9d4cc;
   --danger: #9b2c2c;
   color-scheme: light;
 }
@@ -20,15 +20,14 @@
   --color-royal: var(--royal);
   --color-gold: var(--gold);
   --color-gold-ink: var(--gold-ink);
-  --color-gold-soft: var(--gold-soft);
   --color-cream: var(--cream);
   --color-paper: var(--paper);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-danger: var(--danger);
-  --font-sans: var(--font-source), "Source Sans 3", ui-sans-serif, sans-serif;
-  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-lexend), "Lexend", Helvetica, Arial, sans-serif;
+  --font-serif: var(--font-lexend-deca), "Lexend Deca", Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -43,21 +42,19 @@ body {
 }
 
 ::selection {
-  background: var(--gold-soft);
-  color: var(--navy);
+  background: #bd9342;
+  color: #10112b;
 }
 
 :focus-visible {
-  outline: 3px solid var(--gold-ink);
-  outline-offset: 2px;
+  outline: 3px solid #bd9342;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px #10112b;
 }
 
 .navy-panel {
-  background-color: #0c2340;
-  background-image:
-    radial-gradient(ellipse at 0% 0%, rgba(198, 161, 91, 0.2), transparent 46%),
-    radial-gradient(ellipse at 100% 80%, rgba(42, 108, 184, 0.38), transparent 42%),
-    linear-gradient(165deg, #16345f 0%, #0c2340 52%, #08182c 100%);
+  background-color: #10112b;
+  background-image: radial-gradient(ellipse at 0% 0%, rgba(189, 147, 66, 0.28), transparent 46%);
 }
 
 .menu-summary {

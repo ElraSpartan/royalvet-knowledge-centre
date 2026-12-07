@@ -51,18 +51,3 @@ export function UsFlag({ className }: { className?: string }) {
     </svg>
   );
 }
-
-export function LogoMark({ variant }: { variant: "on-cream" | "on-navy" }) {
-  const background = variant === "on-cream" ? "#0c2340" : "#f3e6c8";
-  const foreground = variant === "on-cream" ? "#f3e6c8" : "#0c2340";
-  return (
-    <svg viewBox="0 0 40 40" className="h-10 w-10 shrink-0" aria-hidden="true">
-      <rect width="40" height="40" rx="11" fill={background} />
-      <path
-        fill={foreground}
-        d="M8 22.2 11.4 15.2l4.2 5.4L20 11.2l4.4 9.4 4.2-5.4L32 22.2v2.4H8V22.2z"
-      />
-      <rect x="11" y="26.4" width="18" height="2.4" rx="1.1" fill={foreground} />
-    </svg>
-  );
-}

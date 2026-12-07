@@ -54,7 +54,7 @@ async function Library({
 
   return (
     <div>
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-royal">{messages.libraryKicker}</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-navy">{messages.libraryKicker}</p>
       <div className="mt-2 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <h1 className="font-serif text-4xl text-navy sm:text-5xl">{messages.libraryTitle}</h1>
@@ -63,7 +63,7 @@ async function Library({
           </p>
         </div>
         {user.isAdmin ? (
-          <Link href="/admin" className="text-sm font-semibold text-royal underline decoration-royal/30 underline-offset-2">
+          <Link href="/admin" className="text-sm font-semibold text-navy underline decoration-gold/30 underline-offset-2">
             {messages.manageLibrary}
           </Link>
         ) : null}
@@ -105,11 +105,11 @@ async function Library({
         </div>
         {filters.category ? <input type="hidden" name="category" value={filters.category} /> : null}
         {filters.status !== "all" ? <input type="hidden" name="status" value={filters.status} /> : null}
-        <button type="submit" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-navy px-4 text-sm font-semibold text-cream">
+        <button type="submit" className="inline-flex min-h-11 items-center justify-center rounded-full bg-navy px-5 text-sm font-semibold text-white hover:bg-gold hover:text-navy">
           {messages.search}
         </button>
         {filtersActive ? (
-          <Link href="/modules" className="inline-flex min-h-11 items-center justify-center rounded-lg px-3 text-sm font-semibold text-royal">
+          <Link href="/modules" className="inline-flex min-h-11 items-center justify-center rounded-lg px-3 text-sm font-semibold text-navy">
             {messages.clearFilters}
           </Link>
         ) : null}

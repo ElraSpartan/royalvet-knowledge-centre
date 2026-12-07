@@ -4,15 +4,15 @@ export const fieldClass =
   "mt-1.5 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-base text-ink shadow-sm";
 export const labelClass = "block text-sm font-semibold text-ink";
 export const primaryButtonClass =
-  "inline-flex min-h-11 items-center justify-center rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-cream transition hover:bg-royal disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex min-h-11 items-center justify-center rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-gold hover:text-navy disabled:cursor-not-allowed disabled:opacity-60";
 export const secondaryButtonClass =
-  "inline-flex min-h-11 items-center justify-center rounded-lg border border-line bg-white px-4 py-2.5 text-sm font-semibold text-navy transition hover:border-royal disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex min-h-11 items-center justify-center rounded-full border border-navy bg-white px-5 py-2.5 text-sm font-semibold text-navy transition hover:border-gold hover:text-navy disabled:cursor-not-allowed disabled:opacity-60";
 export const quietButtonClass =
   "inline-flex min-h-11 items-center justify-center rounded-lg px-3 py-2 text-sm font-semibold text-navy hover:bg-white";
 
 export function SampleBadge({ label }: { label: string }) {
   return (
-    <span className="inline-flex items-center rounded-full border border-[#d7c08a] bg-[#f3e6c8] px-2 py-0.5 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#5c4310]">
+    <span className="inline-flex items-center rounded-full bg-gold px-2 py-0.5 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-navy">
       {label}
     </span>
   );

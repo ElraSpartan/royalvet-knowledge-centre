@@ -50,7 +50,7 @@ async function ModuleScreen({
       <div className="max-w-2xl">
         <h1 className="font-serif text-4xl text-navy">{messages.outsideTrackTitle}</h1>
         <p className="mt-3 text-base leading-7 text-muted">{messages.outsideTrackBody}</p>
-        <Link href="/modules" className="mt-6 inline-flex font-semibold text-royal underline">
+        <Link href="/modules" className="mt-6 inline-flex font-semibold text-navy underline">
           {messages.backToLibrary}
         </Link>
       </div>
@@ -61,7 +61,7 @@ async function ModuleScreen({
 
   return (
     <article className="mx-auto max-w-3xl">
-      <Link href={back} className="text-sm font-semibold text-royal underline decoration-royal/30 underline-offset-2">
+      <Link href={back} className="text-sm font-semibold text-navy underline decoration-gold/30 underline-offset-2">
         {messages.backToLibrary}
       </Link>
       <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -75,7 +75,7 @@ async function ModuleScreen({
       </p>
       {user.locale === "fr" ? <p className="mt-3 text-sm text-muted">{messages.frenchContentNote}</p> : null}
       {mod.isSample ? (
-        <p className="mt-4 rounded-2xl border border-[#d7c08a] bg-[#fbf6ea] px-4 py-3 text-sm leading-6 text-[#5c4310]">
+        <p className="mt-4 rounded-2xl border border-gold bg-cream px-4 py-3 text-sm leading-6 text-navy">
           {messages.sampleBanner}
         </p>
       ) : null}
@@ -85,7 +85,7 @@ async function ModuleScreen({
         <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm">
           {mod.sections.map((section, index) => (
             <li key={section.heading}>
-              <a href={`#section-${index}`} className="text-royal underline decoration-royal/30 underline-offset-2">
+              <a href={`#section-${index}`} className="text-navy underline decoration-gold/30 underline-offset-2">
                 {section.heading}
               </a>
             </li>
@@ -112,7 +112,7 @@ async function ModuleScreen({
           <ul className="mt-3 space-y-2">
             {mod.videoUrl ? (
               <li>
-                <a href={mod.videoUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-royal underline">
+                <a href={mod.videoUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-navy underline">
                   {messages.sampleVideo}
                   <span className="sr-only"> ({messages.opensNewTab})</span>
                 </a>
@@ -120,7 +120,7 @@ async function ModuleScreen({
             ) : null}
             {mod.pdfUrl ? (
               <li>
-                <a href={mod.pdfUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-royal underline">
+                <a href={mod.pdfUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-navy underline">
                   {messages.samplePdf}
                   <span className="sr-only"> ({messages.opensNewTab})</span>
                 </a>

@@ -1,5 +1,5 @@
+import Image from "next/image";
 import Link from "next/link";
-import { LogoMark } from "./icons";
 
 export function Logo({
   variant = "on-cream",
@@ -10,19 +10,27 @@ export function Logo({
   href?: string;
   product?: string;
 }) {
-  const word = variant === "on-navy" ? "text-cream" : "text-navy";
-  const sub = variant === "on-navy" ? "text-[#f3e6c8]" : "text-[#7a5416]";
+  const productClass = variant === "on-navy" ? "text-[#bd9342]" : "text-navy";
   const content = (
     <span className="inline-flex items-center gap-3">
-      <LogoMark variant={variant} />
-      <span className="flex flex-col leading-none">
-        <span className={`font-serif text-[1.45rem] tracking-tight ${word}`}>RoyalVet</span>
-        {product ? (
-          <span className={`mt-1 text-[0.68rem] font-semibold uppercase tracking-[0.18em] ${sub}`}>
-            {product}
-          </span>
-        ) : null}
-      </span>
+      {/* Official wordmark from royalvet.com. Navy lettering is transparent around the edges, so it sits on white when the page behind it is navy. */}
+      <Image
+        src="/royal-vet-wordmark.png"
+        alt="Royal Vet"
+        width={960}
+        height={280}
+        priority
+        className={
+          variant === "on-navy"
+            ? "h-11 w-auto rounded-md bg-white px-2 py-1"
+            : "h-11 w-auto"
+        }
+      />
+      {product ? (
+        <span className={`text-[0.68rem] font-semibold uppercase tracking-[0.18em] ${productClass}`}>
+          {product}
+        </span>
+      ) : null}
     </span>
   );
 

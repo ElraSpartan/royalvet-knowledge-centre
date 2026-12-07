@@ -11,7 +11,7 @@ export default function NotFound() {
         href="/"
         className="mt-6 inline-flex min-h-11 items-center justify-center rounded-lg bg-navy px-4 text-sm font-semibold text-cream"
       >
-        RoyalVet
+        Royal Vet
       </Link>
     </main>
   );
