@@ -89,7 +89,33 @@ SQLite is the default so the app runs with no extra services. For a hosted platf
 2. Set `DATABASE_URL` to the Postgres connection string.
 3. Run `npx prisma db push` and `npm run db:seed`.
 
-Do not commit real passwords or production connection strings.
+Do not commit real passwords or production connection strings. `.env` is gitignored. Copy `.env.example` to `.env` locally. The only setting the app reads is `DATABASE_URL`.
+
+### Vercel
+
+Vercel can host the Next.js app. Do not use the SQLite file there. Vercel serverless functions do not share a persistent disk, so a `file:` database is wiped and is not visible to every instance. Production needs a hosted Postgres database, such as [Neon](https://neon.tech), [Supabase](https://supabase.com), or Vercel Postgres.
+
+1. Create a Postgres database and copy its connection string.
+2. In the copy of the project you deploy, change `provider` in `prisma/schema.prisma` from `sqlite` to `postgresql`. Keep SQLite in local development if you prefer; production must use Postgres.
+3. Import the GitHub repository in the [Vercel dashboard](https://vercel.com/new). Framework preset: Next.js.
+4. Set this environment variable for Production (and Preview, if you want preview deployments to use a database):
+
+   | Name | Value |
+   | --- | --- |
+   | `DATABASE_URL` | The Postgres connection string, including username and password. Use the pooled connection string when the host provides one. |
+
+   No API keys or session secrets are required. Sign-in sessions are random tokens stored hashed in the database.
+
+5. Build settings:
+
+   - Install command: `npm install`
+   - Build command: `npx prisma generate && npx prisma db push && npm run db:seed && npm run build`
+
+   `db:seed` only creates missing demo accounts and sample modules. It does not overwrite modules you have edited.
+
+6. Deploy. Open the Vercel URL, then sign in with a demo account from the sign-in page.
+
+After the site is online, module edits in **Admin** are saved in Postgres immediately. Code and design changes go through git: commit, push to `main`, and Vercel redeploys. The database is left in place across deploys.
 
 ## Sample content
 
