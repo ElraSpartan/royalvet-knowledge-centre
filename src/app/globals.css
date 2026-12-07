@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #0c2340;
+  --royal: #1e4d8c;
+  --gold: #c6a15b;
+  --gold-ink: #7a5416;
+  --gold-soft: #f3e6c8;
+  --cream: #f6f3ec;
+  --paper: #fffcf7;
+  --ink: #142033;
+  --muted: #4a5966;
+  --line: #e4ddd0;
+  --danger: #9b2c2c;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-royal: var(--royal);
+  --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
+  --color-gold-soft: var(--gold-soft);
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-source), "Source Sans 3", ui-sans-serif, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html {
+  background: var(--cream);
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--gold-soft);
+  color: var(--navy);
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold-ink);
+  outline-offset: 2px;
+}
+
+.navy-panel {
+  background-color: #0c2340;
+  background-image:
+    radial-gradient(ellipse at 0% 0%, rgba(198, 161, 91, 0.2), transparent 46%),
+    radial-gradient(ellipse at 100% 80%, rgba(42, 108, 184, 0.38), transparent 42%),
+    linear-gradient(165deg, #16345f 0%, #0c2340 52%, #08182c 100%);
+}
+
+.menu-summary {
+  list-style: none;
+}
+
+.menu-summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

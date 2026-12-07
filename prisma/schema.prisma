@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// Staff account. Market and job role are remembered after the first choice.
+model User {
+  id           String     @id @default(cuid())
+  email        String     @unique
+  name         String
+  passwordHash String
+  isAdmin      Boolean    @default(false)
+  market       String?
+  jobRole      String?
+  locale       String     @default("en")
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  sessions     Session[]
+  progress     Progress[]
+}
+
+/// Server-side session. The cookie stores the raw token; only the hash is saved.
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+/// Training module. markets and roles are JSON string arrays, e.g. ["CA","US"].
+model Module {
+  id              String     @id @default(cuid())
+  slug            String     @unique
+  title           String
+  description     String
+  category        String
+  durationMinutes Int
+  sections        String
+  videoUrl        String?
+  pdfUrl          String?
+  isSample        Boolean    @default(true)
+  markets         String
+  roles           String
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+  progress        Progress[]
+}
+
+model Progress {
+  id          String   @id @default(cuid())
+  userId      String
+  moduleId    String
+  completedAt DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  module      Module   @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, moduleId])
+  @@index([userId])
+}
