@@ -1,11 +1,9 @@
 import { config } from "dotenv";
 import { PrismaClient } from "@prisma/client";
+import { applyDatabaseEnv } from "./env";
 
 config();
-
-if (!process.env.DATABASE_URL) {
-  process.env.DATABASE_URL = "file:./dev.db";
-}
+applyDatabaseEnv();
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 

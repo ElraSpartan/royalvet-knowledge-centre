@@ -2,9 +2,12 @@
   "name": "royalvet-knowledge-centre",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && next build",
+    "build": "tsx scripts/vercel-build.ts",
     "start": "next start",
     "lint": "eslint",
     "postinstall": "node scripts/prisma-generate.mjs",

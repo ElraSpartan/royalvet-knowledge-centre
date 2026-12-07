@@ -81,41 +81,43 @@ npm start
 
 Set `DATABASE_URL` in the environment. For SQLite, use a path on persistent disk, for example `file:/data/royalvet.db`.
 
-### Postgres
-
-SQLite is the default so the app runs with no extra services. For a hosted platform, point Prisma at Postgres:
-
-1. In `prisma/schema.prisma`, set `provider = "postgresql"`.
-2. Set `DATABASE_URL` to the Postgres connection string.
-3. Run `npx prisma db push` and `npm run db:seed`.
-
-Do not commit real passwords or production connection strings. `.env` is gitignored. Copy `.env.example` to `.env` locally. The only setting the app reads is `DATABASE_URL`.
+Local development uses SQLite. Do not commit `.env`. Copy `.env.example` to `.env`.
 
 ### Vercel
 
-Vercel can host the Next.js app. Do not use the SQLite file there. Vercel serverless functions do not share a persistent disk, so a `file:` database is wiped and is not visible to every instance. Production needs a hosted Postgres database, such as [Neon](https://neon.tech), [Supabase](https://supabase.com), or Vercel Postgres.
+The hosted site uses Postgres. Vercel serverless functions cannot keep a SQLite file. The build switches Prisma to Postgres, runs `prisma db push`, and seeds sample modules. That happens on every deploy and only inserts rows that are not already there.
 
-1. Create a Postgres database and copy its connection string.
-2. In the copy of the project you deploy, change `provider` in `prisma/schema.prisma` from `sqlite` to `postgresql`. Keep SQLite in local development if you prefer; production must use Postgres.
-3. Import the GitHub repository in the [Vercel dashboard](https://vercel.com/new). Framework preset: Next.js.
-4. Set this environment variable for Production (and Preview, if you want preview deployments to use a database):
+Framework settings (also in `vercel.json`):
 
-   | Name | Value |
-   | --- | --- |
-   | `DATABASE_URL` | The Postgres connection string, including username and password. Use the pooled connection string when the host provides one. |
+| Setting | Value |
+| --- | --- |
+| Framework | Next.js |
+| Node.js | 22.x |
+| Install command | `npm install` |
+| Build command | `npm run build` |
 
-   No API keys or session secrets are required. Sign-in sessions are random tokens stored hashed in the database.
+In the Vercel project:
 
-5. Build settings:
+1. Import this GitHub repository.
+2. Add the **Neon Postgres** integration from the Vercel Marketplace and attach it to the project. Neon injects the database URLs. The app accepts `DATABASE_URL`, `POSTGRES_URL`, `POSTGRES_PRISMA_URL`, `DATABASE_URL_UNPOOLED`, and `POSTGRES_URL_NON_POOLING`. Schema sync uses the unpooled URL when one of those is present.
+3. Set these environment variables for Production and Preview:
 
-   - Install command: `npm install`
-   - Build command: `npx prisma generate && npx prisma db push && npm run db:seed && npm run build`
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `DATABASE_URL` or `POSTGRES_URL` | Yes, from Neon | Postgres connection string. `POSTGRES_PRISMA_URL` is preferred at runtime when Neon sets it. |
+| `AUTH_SECRET` | Yes | Random string, at least 32 characters. `openssl rand -base64 32`. `SESSION_SECRET` is an alias. Session cookies are HMAC'd with this value. |
+| `ADMIN_EMAIL` | Yes | Administrator sign-in email. Created on deploy if it does not exist. |
+| `ADMIN_PASSWORD` | Yes | At least 12 characters. Must not be `Learn-RoyalVet-2026` or `Admin-RoyalVet-2026`. Not overwritten if that admin already exists. |
+| `DATABASE_URL_UNPOOLED` | No | Direct Neon URL used for `prisma db push`. `POSTGRES_URL_NON_POOLING` is also accepted. |
+| `LEARNER_EMAIL` | No | Optional learner account. Set together with `LEARNER_PASSWORD`. |
+| `LEARNER_PASSWORD` | No | At least 12 characters. Must not be an old public demo password. |
+| `SHOW_DEMO_ACCOUNTS` | No | Set to `true` only if the sign-in page should show the production admin and learner passwords. Leave unset on a public site. |
 
-   `db:seed` only creates missing demo accounts and sample modules. It does not overwrite modules you have edited.
+The old public demo accounts are not created on Vercel. Staff can still use **Create an account** on the sign-in page. Those accounts are learners and cannot become administrators.
 
-6. Deploy. Open the Vercel URL, then sign in with a demo account from the sign-in page.
+If a required variable is missing, the Vercel build stops and prints which one.
 
-After the site is online, module edits in **Admin** are saved in Postgres immediately. Code and design changes go through git: commit, push to `main`, and Vercel redeploys. The database is left in place across deploys.
+After the site is online, module edits in **Admin** are saved in Postgres immediately. Code changes are committed and pushed to `main`, and Vercel redeploys. The database is left in place.
 
 ## Sample content
 

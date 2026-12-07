@@ -1,8 +1,9 @@
-import { createHash, randomBytes } from "node:crypto";
+import { createHmac, randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { normalizeLocale, type Locale } from "./constants";
+import { getAuthSecret } from "./env";
 import { prisma } from "./prisma";
 
 export const SESSION_COOKIE = "rv_session";
@@ -20,7 +21,7 @@ export type SessionUser = {
 };
 
 function hashToken(token: string) {
-  return createHash("sha256").update(token).digest("hex");
+  return createHmac("sha256", getAuthSecret()).update(token).digest("hex");
 }
 
 export function sessionCookieOptions(expires: Date) {

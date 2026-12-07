@@ -2,7 +2,6 @@
 
 import { useActionState, useState } from "react";
 import Link from "next/link";
-import { DEMO_ACCOUNTS } from "@/lib/demo-accounts";
 import { errorText } from "@/lib/labels";
 import type { Messages } from "@/i18n/en";
 import { signIn, type AuthState } from "@/server/auth-actions";
@@ -11,10 +10,16 @@ import { SubmitButton } from "./submit-button";
 
 const initialState: AuthState = {};
 
-export function SignInForm({ messages }: { messages: Messages }) {
+export function SignInForm({
+  messages,
+  demoAccounts,
+}: {
+  messages: Messages;
+  demoAccounts: { id: string; email: string; password: string; admin: boolean }[];
+}) {
   const [state, action] = useActionState(signIn, initialState);
-  const [prefill, setPrefill] = useState<"learner" | "admin" | null>(null);
-  const account = prefill ? DEMO_ACCOUNTS[prefill] : null;
+  const [prefill, setPrefill] = useState<string | null>(null);
+  const account = demoAccounts.find((item) => item.id === prefill) ?? null;
   const error = errorText(messages, state.error);
 
   return (
@@ -61,36 +66,32 @@ export function SignInForm({ messages }: { messages: Messages }) {
         </SubmitButton>
       </form>
 
-      <aside
-        aria-labelledby="demo-account-heading"
-        className="mt-8 rounded-2xl border-2 border-gold bg-cream p-4"
-        data-testid="demo-account"
-      >
-        <h2 id="demo-account-heading" className="font-serif text-2xl text-navy">
-          {messages.demoTitle}
-        </h2>
-        <p className="mt-1 text-sm leading-6 text-muted">{messages.demoBody}</p>
-        <div className="mt-4 grid gap-3">
-          <DemoCredential
-            title={messages.demoLearner}
-            emailLabel={messages.email}
-            passwordLabel={messages.password}
-            email={DEMO_ACCOUNTS.learner.email}
-            password={DEMO_ACCOUNTS.learner.password}
-            actionLabel={messages.useAccount}
-            onUse={() => setPrefill("learner")}
-          />
-          <DemoCredential
-            title={messages.demoAdmin}
-            emailLabel={messages.email}
-            passwordLabel={messages.password}
-            email={DEMO_ACCOUNTS.admin.email}
-            password={DEMO_ACCOUNTS.admin.password}
-            actionLabel={messages.useAccount}
-            onUse={() => setPrefill("admin")}
-          />
-        </div>
-      </aside>
+      {demoAccounts.length > 0 ? (
+        <aside
+          aria-labelledby="demo-account-heading"
+          className="mt-8 rounded-2xl border-2 border-gold bg-cream p-4"
+          data-testid="demo-account"
+        >
+          <h2 id="demo-account-heading" className="font-serif text-2xl text-navy">
+            {messages.demoTitle}
+          </h2>
+          <p className="mt-1 text-sm leading-6 text-muted">{messages.demoBody}</p>
+          <div className="mt-4 grid gap-3">
+            {demoAccounts.map((demo) => (
+              <DemoCredential
+                key={demo.id}
+                title={demo.admin ? messages.demoAdmin : messages.demoLearner}
+                emailLabel={messages.email}
+                passwordLabel={messages.password}
+                email={demo.email}
+                password={demo.password}
+                actionLabel={messages.useAccount}
+                onUse={() => setPrefill(demo.id)}
+              />
+            ))}
+          </div>
+        </aside>
+      ) : null}
 
       <p className="mt-6 text-sm text-muted">
         {messages.needAccount}{" "}

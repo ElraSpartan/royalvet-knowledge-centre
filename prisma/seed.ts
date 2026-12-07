@@ -1,27 +1,62 @@
 import { DEMO_ACCOUNTS } from "../src/lib/demo-accounts";
+import { isHostedDeploy, productionConfigError } from "../src/lib/env";
 import { hashPassword } from "../src/lib/password";
 import { prisma } from "../src/lib/prisma";
 import { sampleModules } from "./sample-modules";
 
-async function main() {
-  for (const account of [DEMO_ACCOUNTS.learner, DEMO_ACCOUNTS.admin]) {
-    const existing = await prisma.user.findUnique({ where: { email: account.email } });
-    if (existing) {
-      console.log(`Kept existing account ${account.email}`);
-      continue;
+async function ensureUser(input: { email: string; password: string; name: string; isAdmin: boolean }) {
+  const email = input.email.trim().toLowerCase();
+  const existing = await prisma.user.findUnique({ where: { email } });
+  if (existing) {
+    if (input.isAdmin && !existing.isAdmin) {
+      await prisma.user.update({ where: { id: existing.id }, data: { isAdmin: true } });
+      console.log(`Granted admin to existing account ${email}`);
+    } else {
+      console.log(`Kept existing account ${email}`);
     }
-    await prisma.user.create({
-      data: {
-        email: account.email,
-        name: account.name,
-        passwordHash: await hashPassword(account.password),
-        isAdmin: account.isAdmin,
-        locale: "en",
-      },
+    return;
+  }
+  await prisma.user.create({
+    data: {
+      email,
+      name: input.name,
+      passwordHash: await hashPassword(input.password),
+      isAdmin: input.isAdmin,
+      locale: "en",
+    },
+  });
+  console.log(`Created ${email}`);
+}
+
+async function seedAccounts() {
+  if (isHostedDeploy()) {
+    const problem = productionConfigError();
+    if (problem) {
+      throw new Error(problem);
+    }
+    await ensureUser({
+      email: process.env.ADMIN_EMAIL ?? "",
+      password: process.env.ADMIN_PASSWORD ?? "",
+      name: "Administrator",
+      isAdmin: true,
     });
-    console.log(`Created ${account.email}`);
+    if (process.env.LEARNER_EMAIL && process.env.LEARNER_PASSWORD) {
+      await ensureUser({
+        email: process.env.LEARNER_EMAIL,
+        password: process.env.LEARNER_PASSWORD,
+        name: "Learner",
+        isAdmin: false,
+      });
+    }
+    return;
   }
 
+  for (const account of [DEMO_ACCOUNTS.learner, DEMO_ACCOUNTS.admin]) {
+    await ensureUser(account);
+  }
+}
+
+async function seedModules() {
   let created = 0;
   for (const mod of sampleModules) {
     const existing = await prisma.module.findUnique({ where: { slug: mod.slug } });
@@ -43,13 +78,17 @@ async function main() {
     });
     created += 1;
   }
-
   console.log(`Sample modules created: ${created}. Existing modules were left unchanged.`);
 }
 
+async function main() {
+  await seedAccounts();
+  await seedModules();
+}
+
 main()
-  .catch((error) => {
-    console.error(error);
+  .catch((error: unknown) => {
+    console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;
   })
   .finally(async () => {

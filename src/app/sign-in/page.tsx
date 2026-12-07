@@ -5,6 +5,7 @@ import { AuthFallback } from "@/components/fallbacks";
 import { SignInForm } from "@/components/sign-in-form";
 import { getMessages } from "@/i18n";
 import { homePath } from "@/lib/catalog";
+import { signInDemoAccounts } from "@/lib/env";
 import { getRequestLocale, getSessionUser } from "@/lib/session";
 
 export const metadata = { title: "Sign in" };
@@ -24,7 +25,7 @@ async function SignInScreen() {
   const messages = getMessages(locale);
   return (
     <AuthShell messages={messages} locale={locale} title={messages.signIn}>
-      <SignInForm messages={messages} />
+      <SignInForm messages={messages} demoAccounts={signInDemoAccounts()} />
     </AuthShell>
   );
 }
